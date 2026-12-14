@@ -39,14 +39,13 @@ This platform offers comprehensive automation capabilities for NetBackup Primary
 ## 🎯 Supported NetBackup Versions
 
 These playbooks support the following NetBackup Primary, Media, and Client versions:
+* `11.3.0.0`
 * `11.2.0.1`
 * `11.2.0.0`
 * `11.1.0.2`
 * `11.1.0.0`
 * `11.0.0.1`
 * `11.0.0.0`
-* `10.5.0.1`
-* `10.5.0.0`
 
 ## 🛠️ Playbooks
 
@@ -241,6 +240,7 @@ These variables offer flexible configuration for various scenarios.
 | 21 | `nbu_repo_validate_certs` | Enables TLS certificate validation when downloading NetBackup packages from the configured yum/Artifactory repository (used by package install, EEB, staging, and nbcheck workflows). Default: `yes`. Set to `no` only when the repository uses a certificate not trusted by the managed host OS. | `bool` |
 | 22 | `nbu_api_validate_certs` | Enables TLS certificate validation for NetBackup REST API calls to the Primary server (HTTPS port `1556`). Applies to REST API login/logout, global security settings, and catalog image checks. Default: `yes`. When enabled, Ansible verifies the Primary server certificate before transmitting RBAC credentials, bearer tokens, or the disaster recovery passphrase. The Primary version compatibility check (`security/serverinfo`) is excluded; it is an unauthenticated GET and does not transmit secrets. Set to `no` only for non-production troubleshooting. | `bool` |
 | 23 | `nbu_api_no_log` | Suppresses sensitive REST API task output in Ansible logs (RBAC credentials, bearer tokens, API keys, disaster recovery passphrase). Applies to REST API login/logout, global security settings, and catalog image checks. Default: `true`. Set to `false` only for non-production debugging; leave enabled in production. | `bool` |
+| 24 | `bp_conf_entries` <br> (POSIX / `vars/linux.yml`; EEB workflow) | Map of `bp.conf` configuration keys to values, applied during POSIX EEB management (`playbook_nbeeb_management_posix.yml` or install/upgrade when EEBs run) using `nbsetconfig`. Each key in the map is reconciled on the target host: **non-empty** values are written as `KEY=value`; **empty strings** are written as `KEY=` to replace or clear a prior setting on upgrade. Boolean values are normalized to `1` (`true`) or `0` (`false`). You may add other `bp.conf` keys to the map as needed. Default keys in `vars/linux.yml`:<br><br>• `EEB_POSTGRE_RESTORE_BKP` — restore from a backup taken during a previous EEB uninstall when `true`; `false` writes `0`; `''` clears via `KEY=`.<br><br>• `EEB_POSTGRE_BKP_DIR` — EEB PostgreSQL backup directory in `bp.conf`; must be under `os_path_nbu_install` when set (for example `/usr/openv/netbackup/logs`). `''` clears a stale path on upgrade.<br><br>Example:<br>`bp_conf_entries: `<br>&nbsp;&nbsp;`EEB_POSTGRE_BKP_DIR: /usr/openv/netbackup/logs` <br>&nbsp;&nbsp;`EEB_POSTGRE_RESTORE_BKP: true` | `map` |
 
 ### Feature Toggle Options (FTO)
 

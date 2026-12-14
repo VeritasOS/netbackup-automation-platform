@@ -205,6 +205,28 @@ nbcheck_test_name:
 # Ordered list of NetBackup Packages per supported version
 # Important Note: Upgrade is only supported from 10.5.0.0 and above versions for NetBackup client, media and primary.
 nbu_pkgs_ordered_list:
+  11.3.0.0:
+    - { name: "VRTSnbpck", version: "11.3.0.0" }
+    - { name: "VRTSpbx", version: "1.19.168.0", shared: true }
+    - { name: "VRTSnbclt", version: "11.3.0.0" }
+    - { name: "VRTSnbclibs", version: "11.3.0.0" }
+    - { name: "VRTSnbjre", version: "11.3.0.0",
+        platforms: ["RedHat:x86_64", "RedHat:s390x", "Suse:x86_64", "Suse:s390x", "AIX:chrp"],
+        optional: "{{ nb_include_java_jre_install }}" }
+    - { name: "VRTSnbjava", version: "11.3.0.0",
+        platforms: ["RedHat:x86_64", "RedHat:s390x", "Suse:x86_64", "Suse:s390x", "AIX:chrp"],
+        optional: "{{ nb_include_java_jre_install }}" }
+    - { name: "VRTSnbdirectio", version: "1.3.0.0", platforms: ["RedHat:x86_64"], optional: "{{ nb_include_directio_install }}" }
+    - { name: "VRTSpddes", version: "21.3.0.0", role: ["media", "primary"] }
+    - { name: "VRTSpddeu", version: "21.3.0.0", platforms: ["RedHat:x86_64", "Suse:x86_64"], optional: "{{ nb_include_vrtspddeu_client_install }}" }
+    - { name: "VRTSpddea", version: "21.3.0.0", platforms: ["RedHat:x86_64", "Suse:x86_64", "Solaris:i386", "Solaris:sun4v", "AIX:chrp"] }
+    - { name: "VRTSnbcfg", version: "11.3.0.0" }
+    - { name: "VRTSpostgresql", version: "18.7.2.0", role: ["primary"] }
+    - { name: "VRTSnetbp", version: "11.3.0.0", role: ["media", "primary"] }
+    - { name: "VRTSnbprimary", version: "11.3.0.0", role: ["primary"] }
+    - { name: "VRTSnbmqbrkr", version: "11.3.0.0", role: ["primary"] }
+    - { name: "VRTSnbweb", version: "11.3.0.0", role: ["primary"] }
+    - { name: "VRTSnbslibs", version: "11.3.0.0", role: ["media", "primary"] }
   11.2.0.1:
     - { name: "VRTSnbpck", version: "11.2.0.1" }
     - { name: "VRTSpbx", version: "1.19.122.0", shared: true }

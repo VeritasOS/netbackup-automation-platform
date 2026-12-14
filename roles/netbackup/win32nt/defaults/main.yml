@@ -39,6 +39,7 @@ win_server_install_cmd: "{{ ('setup.exe /SERVER -s /REALLYLOCAL /RESPFILE:' + \"
 
 # Windows DVD image name for each NetBackup release.
 nbu_pkgs_ordered_list:
+  11.3.0.0: 'NetBackup_11.3_Win'
   11.2.0.1: 'NetBackup_11.2.0.1_Win'
   11.2.0.0: 'NetBackup_11.2_Win'
   11.1.0.2: 'NetBackup_11.1.0.2_Win'
