@@ -3,7 +3,7 @@
 
 # These vars are mostly customer-centric and would get updated.
 # Desired NetBackup Client Version to use in the format [x.x.x.x]
-# Supported versions: ['11.2.0.1', '11.2.0.0', '11.1.0.2', '11.1.0.0', '11.0.0.1', '11.0.0.0', '10.5.0.1', '10.5.0.0' ]
+# Supported versions: [ '11.3.0.0', '11.2.0.1', '11.2.0.0', '11.1.0.2', '11.1.0.0', '11.0.0.1', '11.0.0.0' ]
 nbu_version: x.x.x.x
 
 comment: >
@@ -93,6 +93,15 @@ nbu_cert_management: true # For include cert mangement playbook
 do_perform_nbcheck_preinstall: true # If set to true nbcheck gets called before NBU install/upgrade, else skip
 should_force_process_termination: false # After 3 attempts of graceful shutdown, forcefully terminate the running processes
 include_service_user_configuration: false # FTO: post-install nbserviceusercmd service user (Veritas KB 100053035 / NBU-260522)
+
+comment_bp_conf_entries: >
+  # bp.conf keys for EEB operations: empty value unsets and non-empty values sets via nbsetconfig
+  bp_conf_entries:
+    # EEB PostgreSQL backup directory; must be under os_path_nbu_install when set (EEB_POSTGRE_BKP_DIR)
+    EEB_POSTGRE_BKP_DIR: ''
+    # Restore from backup taken during a previous EEB uninstall (sets EEB_POSTGRE_RESTORE_BKP=1 when enabled)
+    EEB_POSTGRE_RESTORE_BKP: false
+
 
 # primary specific options
 do_install_ita_dc: false # If set to true, will attempt to install ITA Data Collector along with Primary Server
