@@ -12,7 +12,7 @@ This platform offers comprehensive automation capabilities for NetBackup Primary
     * Fresh installation and upgrade of NetBackup Client on Windows, SuSE, RHEL, Solaris, AIX, Linux P-series, Linux Z-series, Rocky Linux, Oracle Linux, Debian and Ubuntu.
     * Fresh installation of NetBackup Media & Primary servers on SuSE and RHEL.
     * Fresh installation of NetBackup Media server on Windows.
-    * Upgrade NetBackup environments (from and to NB version 10.x onwards).
+    * Upgrade NetBackup environments from (8.3.0.1 onwards) to NB version 11.x.
 * **Certificate Management**:
     * Independent certificate deployment, useful for initial setups or adding new primary servers.
 * **Component Removal**:
